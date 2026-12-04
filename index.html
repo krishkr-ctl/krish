@@ -7,86 +7,233 @@
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://krishkr-ctl.github.io/krish/" />
   <link rel="sitemap" type="application/xml" href="https://krishkr-ctl.github.io/krish/sitemap.xml" />
+  <meta name="theme-color" content="#f5f7fb" />
   <title>Krish Kumar Prajapati | Web Developer</title>
   <style>
-    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; background: #f5f7fb; }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #fff, #f3f6fb 55%, #eef3ff); }
-    a { color: #1d4ed8; }
-    .page { width: min(1120px, calc(100% - 40px)); margin: auto; padding: 48px 0 72px; }
-    .hero, .grid { display: grid; gap: 24px; }
-    .hero { grid-template-columns: 1.4fr 1fr; align-items: center; padding: 32px 0 56px; }
-    .card { padding: 28px; border: 1px solid #dbe3ef; border-radius: 24px; background: rgba(255,255,255,.9); box-shadow: 0 16px 40px #0f172a12; }
-    .eyebrow, small { color: #2563eb; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    h1 { margin: 16px 0; font-size: clamp(2.5rem, 7vw, 5rem); line-height: 1; letter-spacing: -.05em; }
-    h2 { margin: 0 0 20px; font-size: 1.25rem; letter-spacing: .08em; text-transform: uppercase; }
-    h3 { margin: 0 0 10px; }
-    p { color: #4b5563; line-height: 1.7; }
-    .profile { width: 100%; max-height: 360px; border-radius: 18px; object-fit: cover; }
-    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .links { display: flex; flex-wrap: wrap; gap: 12px; }
-    .links a { display: inline-block; padding: 12px 16px; border-radius: 12px; background: #eff6ff; text-decoration: none; font-weight: 700; }
-    .links a:hover, .links a:focus-visible { background: #dbeafe; }
-    section { padding: 24px 0; }
-    @media (max-width: 760px) { .hero, .grid { grid-template-columns: 1fr; } .page { width: min(100% - 28px, 600px); padding-top: 24px; } }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --surface: rgba(255, 255, 255, .88);
+      --surface-solid: #fff;
+      --text: #111827;
+      --muted: #596579;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --teal: #0f766e;
+      --line: rgba(148, 163, 184, .24);
+      --shadow: 0 24px 60px rgba(15, 23, 42, .08);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      min-height: 100vh;
+      color: var(--text);
+      background: linear-gradient(135deg, #fff 0%, #f3f6fb 38%, #eef3ff 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 12% 18%, rgba(37, 99, 235, .09), transparent 30%),
+                  radial-gradient(circle at 90% 44%, rgba(20, 184, 166, .07), transparent 28%);
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #60a5fa; outline-offset: 4px; }
+    .page { width: min(1180px, calc(100% - 48px)); margin: 0 auto; padding: 26px 0 42px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 8px 0 20px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: .96rem; font-weight: 850; text-decoration: none; letter-spacing: -.03em; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; color: #fff; background: linear-gradient(135deg, var(--accent), #14b8a6); box-shadow: 0 9px 22px rgba(37, 99, 235, .2); }
+    .nav { display: flex; align-items: center; gap: 8px; }
+    .nav a { padding: 10px 13px; border-radius: 999px; color: var(--muted); font-size: .9rem; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+    .nav a:hover { color: var(--accent-dark); background: rgba(37, 99, 235, .07); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(300px, 410px); align-items: center; gap: clamp(32px, 6vw, 78px); padding: 44px 0 56px; }
+    .hero-copy { min-width: 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; padding: 10px 15px; border: 1px solid rgba(37, 99, 235, .19); border-radius: 999px; color: var(--accent-dark); background: rgba(255, 255, 255, .76); font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 8px 24px rgba(15, 23, 42, .04); }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #14b8a6; box-shadow: 0 0 0 4px rgba(20, 184, 166, .12); }
+    h1 { max-width: 760px; margin: 24px 0 18px; font-size: clamp(3rem, 7vw, 5.8rem); line-height: .96; letter-spacing: -.065em; }
+    .name-gradient { color: var(--accent-dark); background: linear-gradient(95deg, #1d4ed8 5%, #0f766e 95%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { max-width: 62ch; margin: 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.12rem); line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 9px; padding: 0 21px; border: 1px solid transparent; border-radius: 15px; color: #fff; background: linear-gradient(135deg, var(--accent), #0ea5a4); box-shadow: 0 13px 28px rgba(37, 99, 235, .17); font: inherit; font-size: .94rem; font-weight: 800; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .button:hover { transform: translateY(-3px); box-shadow: 0 18px 34px rgba(37, 99, 235, .23); }
+    .button.secondary { color: var(--text); border-color: var(--line); background: rgba(255, 255, 255, .75); box-shadow: none; }
+    .button.secondary:hover { border-color: rgba(37, 99, 235, .25); box-shadow: 0 10px 24px rgba(15, 23, 42, .06); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 25px; color: #718096; font-size: .87rem; }
+    .hero-note span { color: var(--teal); font-weight: 800; }
+    .profile-wrap { position: relative; padding: 22px; border: 1px solid rgba(148, 163, 184, .19); border-radius: 34px; background: rgba(255, 255, 255, .62); box-shadow: var(--shadow); backdrop-filter: blur(14px); }
+    .profile-card { position: relative; overflow: hidden; padding: 25px; border: 1px solid var(--line); border-radius: 27px; background: var(--surface-solid); }
+    .profile-card::before { position: absolute; top: -72px; right: -72px; width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle, rgba(37, 99, 235, .12), transparent 70%); content: ""; pointer-events: none; }
+    .profile-photo { position: relative; overflow: hidden; width: 100%; aspect-ratio: 1.12 / 1; border-radius: 20px; background: linear-gradient(135deg, #dbeafe, #ccfbf1); }
+    .profile-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+    .profile-info { padding: 19px 2px 3px; }
+    .profile-info strong { color: var(--accent-dark); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; }
+    .profile-info h2 { margin: 8px 0 6px; font-size: 1.3rem; letter-spacing: -.035em; }
+    .profile-info p { margin: 0; color: var(--muted); font-size: .91rem; line-height: 1.65; }
+    .profile-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .tag { padding: 7px 10px; border: 1px solid rgba(37, 99, 235, .12); border-radius: 999px; color: #31517d; background: #f4f8ff; font-size: .75rem; font-weight: 750; }
+    .section { display: grid; gap: 24px; padding: 52px 0; scroll-margin-top: 20px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+    .section-kicker { display: block; margin-bottom: 8px; color: var(--accent-dark); font-size: .73rem; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); letter-spacing: -.05em; }
+    .section-heading p { max-width: 48ch; margin: 0; color: var(--muted); line-height: 1.7; }
+    .feature-list, .projects, .contact-grid { display: grid; gap: 17px; }
+    .feature-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card { position: relative; overflow: hidden; padding: 25px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: 0 12px 34px rgba(15, 23, 42, .045); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(37, 99, 235, .27); box-shadow: 0 20px 42px rgba(15, 23, 42, .09); }
+    .card-icon { display: grid; width: 44px; height: 44px; place-items: center; margin-bottom: 17px; border-radius: 14px; color: var(--accent-dark); background: #eff6ff; font-size: 1.2rem; }
+    .card h3 { margin: 0 0 9px; font-size: 1.08rem; letter-spacing: -.025em; }
+    .card p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.72; }
+    .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .project-card { display: flex; min-height: 250px; flex-direction: column; align-items: flex-start; }
+    .project-index { margin-bottom: 23px; color: #93a4bd; font-size: .76rem; font-weight: 850; letter-spacing: .14em; }
+    .project-card h3 { font-size: 1.22rem; }
+    .project-card p { flex: 1; }
+    .project-stack { display: block; margin-top: 15px; color: var(--accent-dark); font-size: .73rem; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .project-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 17px; color: var(--accent-dark); font-size: .9rem; font-weight: 800; text-decoration: none; }
+    .project-link:hover { color: var(--teal); }
+    .project-link span { transition: transform .2s; }
+    .project-link:hover span { transform: translate(3px, -3px); }
+    .connect-panel { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding: 28px; border: 1px solid rgba(37, 99, 235, .14); border-radius: 25px; background: linear-gradient(115deg, rgba(239, 246, 255, .9), rgba(240, 253, 250, .85)); }
+    .connect-panel h3 { margin: 0 0 7px; font-size: 1.2rem; }
+    .connect-panel p { margin: 0; color: var(--muted); line-height: 1.6; }
+    .social-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .social-link { display: inline-flex; min-height: 43px; align-items: center; justify-content: center; padding: 0 14px; border: 1px solid rgba(148, 163, 184, .26); border-radius: 13px; color: #334155; background: rgba(255, 255, 255, .82); font-size: .87rem; font-weight: 800; text-decoration: none; transition: transform .2s, border-color .2s, color .2s; }
+    .social-link:hover { transform: translateY(-2px); border-color: rgba(37, 99, 235, .32); color: var(--accent-dark); }
+    .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .contact-card { min-height: 145px; }
+    .contact-card strong { display: block; margin-bottom: 11px; color: var(--accent-dark); font-size: .77rem; letter-spacing: .12em; text-transform: uppercase; }
+    .contact-card a { color: var(--text); font-weight: 750; text-decoration-color: rgba(37, 99, 235, .35); text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .contact-card p { overflow-wrap: anywhere; }
+    footer { display: flex; justify-content: space-between; gap: 18px; margin-top: 30px; padding: 22px 0 4px; border-top: 1px solid var(--line); color: #7b8798; font-size: .85rem; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); gap: 30px; }
+      .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .projects .project-card:last-child { grid-column: 1 / -1; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 680px) {
+      .page { width: min(100% - 32px, 540px); padding-top: 14px; }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .nav { width: 100%; overflow-x: auto; padding-bottom: 3px; }
+      .nav a { padding: 9px 11px; white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 32px 0 34px; }
+      h1 { max-width: 12ch; font-size: clamp(3rem, 13vw, 4.5rem); }
+      .profile-wrap { max-width: 430px; margin: 0 auto; padding: 13px; border-radius: 27px; }
+      .profile-card { padding: 17px; border-radius: 21px; }
+      .profile-photo { aspect-ratio: 1.3 / 1; }
+      .section { gap: 19px; padding: 36px 0; }
+      .feature-list, .projects, .contact-grid { grid-template-columns: 1fr; }
+      .projects .project-card:last-child { grid-column: auto; }
+      .card { padding: 22px; }
+      .connect-panel { align-items: flex-start; flex-direction: column; padding: 23px; }
+      footer { flex-direction: column; gap: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
   </style>
 </head>
 <body>
   <main class="page">
-    <header class="hero">
-      <div>
-        <span class="eyebrow">Web Developer &amp; Creative Coder</span>
-        <h1>Hi, I'm Krish Kumar Prajapati</h1>
-        <p>I build modern websites and interactive experiences using HTML, CSS, and JavaScript. My work is clean, responsive, and designed for real users.</p>
-        <nav class="links" aria-label="Portfolio navigation">
-          <a href="#contact">Let's work together</a>
-          <a href="#projects">View projects</a>
-          <a href="#skills">View skills</a>
-        </nav>
-      </div>
-      <aside class="card">
-        <img class="profile" src="dp_enhanced_full-1.jpg.jpeg" alt="Portrait of Krish Kumar Prajapati" />
-        <h2>Web Developer</h2>
-        <p>Passionate about clean interfaces, fast performance, and memorable user experiences. I specialize in front-end development and interactive web design.</p>
-      </aside>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Krish Kumar Prajapati home"><span class="brand-mark">K</span><span>Krish Kumar Prajapati</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#connect">Connect</a><a href="#contact">Contact</a>
+      </nav>
     </header>
 
-    <section id="skills">
-      <h2>Skills &amp; Tools</h2>
-      <div class="grid">
-        <article class="card"><h3>Responsive Design</h3><p>Websites that adapt to mobile, tablet, and desktop screens.</p></article>
-        <article class="card"><h3>Modern Animations</h3><p>Smooth transitions and motion-driven interactions using CSS and JavaScript.</p></article>
-        <article class="card"><h3>Clean Code</h3><p>Readable HTML, maintainable CSS, and efficient JavaScript.</p></article>
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-copy reveal">
+        <span class="eyebrow">Web Developer &amp; Creative Coder</span>
+        <h1 id="hero-title">Hi, I'm <span class="name-gradient">Krish Kumar Prajapati</span></h1>
+        <p class="lead">I build modern websites and interactive experiences using HTML, CSS, and JavaScript. My work is clean, responsive, and designed for real people.</p>
+        <div class="hero-actions">
+          <a class="button" href="#contact">Let's work together <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#projects">Explore my work</a>
+        </div>
+        <p class="hero-note"><span>●</span> Open for freelance projects and collaborations</p>
+      </div>
+      <aside class="profile-wrap reveal" aria-label="Profile card">
+        <div class="profile-card">
+          <div class="profile-photo"><img src="dp_enhanced_full-1.jpg.jpeg" alt="Portrait of Krish Kumar Prajapati" /></div>
+          <div class="profile-info">
+            <strong>Web Developer</strong>
+            <h2>Thoughtful design. Clean code.</h2>
+            <p>Passionate about clean interfaces, fast performance, and memorable user experiences.</p>
+            <div class="profile-tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="skills" aria-labelledby="skills-heading">
+      <div class="section-heading"><div><span class="section-kicker">What I do</span><h2 id="skills-heading">Skills &amp; tools</h2></div><p>Building useful web experiences from thoughtful layouts to the small details that make a site feel great.</p></div>
+      <div class="feature-list">
+        <article class="card"><span class="card-icon" aria-hidden="true">▧</span><h3>Responsive design</h3><p>Websites that adapt beautifully to mobile, tablet, and desktop screens with polished layouts.</p></article>
+        <article class="card"><span class="card-icon" aria-hidden="true">✦</span><h3>Modern interactions</h3><p>Smooth transitions, hover effects, and motion-driven interactions using CSS and JavaScript.</p></article>
+        <article class="card"><span class="card-icon" aria-hidden="true">⌘</span><h3>Clean code</h3><p>Readable HTML, maintainable CSS, and efficient JavaScript that keeps projects easy to build on.</p></article>
       </div>
     </section>
 
-    <section id="projects">
-      <h2>Featured Projects</h2>
-      <div class="grid">
-        <article class="card"><h3>MobiDraw</h3><p>An interactive drawing app to draw, choose colors, and save sketches.</p><small>HTML · CSS · JavaScript</small><p><a href="https://krishkr-ctl.github.io/mobidraw/" target="_blank" rel="noopener noreferrer">Live demo</a></p></article>
-        <article class="card"><h3>Memory Game</h3><p>A matching game with scoring and restart functionality.</p><small>HTML · CSS · JavaScript</small><p><a href="https://krishkr-ctl.github.io/Memory_game/" target="_blank" rel="noopener noreferrer">Live demo</a></p></article>
-        <article class="card"><h3>Learn HTML &amp; CSS</h3><p>A practical project exploring web fundamentals, layouts, and styling.</p><small>HTML · CSS</small><p><a href="https://krishkr-ctl.github.io/learn_html/" target="_blank" rel="noopener noreferrer">Live demo</a></p></article>
+    <section class="section reveal" id="projects" aria-labelledby="projects-heading">
+      <div class="section-heading"><div><span class="section-kicker">A few things I've made</span><h2 id="projects-heading">Featured projects</h2></div><p>Small, practical projects made to explore ideas and create useful experiences.</p></div>
+      <div class="projects">
+        <article class="card project-card"><span class="project-index">PROJECT 01</span><h3>MobiDraw</h3><p>An interactive drawing app to sketch, choose colors, and save your creations in a simple, friendly interface.</p><small class="project-stack">HTML · CSS · JavaScript</small><a class="project-link" href="https://krishkr-ctl.github.io/mobidraw/" target="_blank" rel="noopener noreferrer">View live demo <span aria-hidden="true">↗</span></a></article>
+        <article class="card project-card"><span class="project-index">PROJECT 02</span><h3>Memory Game</h3><p>A classic matching game where players flip cards to find pairs, keep score, and play again.</p><small class="project-stack">HTML · CSS · JavaScript</small><a class="project-link" href="https://krishkr-ctl.github.io/Memory_game/" target="_blank" rel="noopener noreferrer">View live demo <span aria-hidden="true">↗</span></a></article>
+        <article class="card project-card"><span class="project-index">PROJECT 03</span><h3>Learn HTML &amp; CSS</h3><p>A practical learning project exploring web fundamentals, page layouts, and styling with HTML and CSS.</p><small class="project-stack">HTML · CSS</small><a class="project-link" href="https://krishkr-ctl.github.io/learn_html/" target="_blank" rel="noopener noreferrer">View live demo <span aria-hidden="true">↗</span></a></article>
       </div>
     </section>
 
-    <section aria-labelledby="connect-heading">
-      <h2 id="connect-heading">Connect</h2>
-      <nav class="links" aria-label="Social profiles">
-        <a href="https://github.com/krishkr-ctl" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.instagram.com/mr._unknown_0019/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://linkedin.com/in/krish-kr-prajapati" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      </nav>
-    </section>
-
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="grid">
-        <article class="card"><h3>Email</h3><p><a href="mailto:krishkrprajapati54@gmail.com">krishkrprajapati54@gmail.com</a></p></article>
-        <article class="card"><h3>Location</h3><p>Banta Hazam, Silli, Ranchi, Jharkhand 835102.</p></article>
-        <article class="card"><h3>Availability</h3><p>Open for freelance projects and collaborations.</p></article>
+    <section class="section reveal" id="connect" aria-labelledby="connect-heading">
+      <div class="connect-panel">
+        <div><span class="section-kicker">Find me online</span><h3 id="connect-heading">Let's connect</h3><p>Follow along, explore my work, or get in touch about a project.</p></div>
+        <nav class="social-grid" aria-label="Social profiles">
+          <a class="social-link" href="https://github.com/krishkr-ctl" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="social-link" href="https://www.instagram.com/mr._unknown_0019/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a class="social-link" href="https://linkedin.com/in/krish-kr-prajapati" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </nav>
       </div>
     </section>
+
+    <section class="section reveal" id="contact" aria-labelledby="contact-heading">
+      <div class="section-heading"><div><span class="section-kicker">Have a project in mind?</span><h2 id="contact-heading">Get in touch</h2></div><p>I'm happy to hear about new ideas, collaborations, and opportunities.</p></div>
+      <div class="contact-grid">
+        <article class="card contact-card"><strong>Email</strong><p><a href="mailto:krishkrprajapati54@gmail.com">krishkrprajapati54@gmail.com</a></p></article>
+        <article class="card contact-card"><strong>Location</strong><p>Banta Hazam, Silli, Ranchi, Jharkhand 835102.</p></article>
+        <article class="card contact-card"><strong>Availability</strong><p>Open for freelance projects and collaborations.</p></article>
+      </div>
+    </section>
+
+    <footer><span>© <span id="year">2026</span> Krish Kumar Prajapati</span><span>Designed and built with care.</span></footer>
   </main>
+  <script>
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+
+    const revealItems = document.querySelectorAll('.reveal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if ('IntersectionObserver' in window && !reduceMotion) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealItems.forEach((item) => observer.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('visible'));
+    }
+  </script>
 </body>
 </html>
