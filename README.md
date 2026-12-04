@@ -1,82 +1,46 @@
 # Krish Portfolio
 
-A clean, modern personal portfolio website built with HTML, CSS, and JavaScript. This project showcases a developer profile, key skills, featured projects, social links, and contact information in a responsive and visually appealing single-page layout.
+A responsive personal portfolio for Krish Kumar Prajapati, built with plain HTML, CSS, and JavaScript and hosted on GitHub Pages.
 
-## Live Demo
+## Live site
 
 https://krishkr-ctl.github.io/krish/
 
-## Overview
-
-This portfolio site is designed to present the creator as a web developer with a polished personal brand. It includes:
-
-- A professional hero section with a profile image
-- Animated typography and motion effects
-- Responsive layout for mobile and desktop
-- Skills and service highlights
-- Featured project cards with live links
-- Social media and contact section
-
-## Tech Stack
-
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
-
-## Project Structure
-
-```bash
-krish/
-├── index.html
-├── README.md
-├── googlec7987b2f91374587.html
-├── dp_enhanced_full-1.jpg.jpeg
-└── .gitignore (if present in your repo)
-```
-
 ## Features
 
-- Fully responsive portfolio layout
-- Modern glassmorphism-inspired UI
-- Interactive reveal animations
-- Clean typography and gradient design
-- Instant project showcase
-- Contact details section for collaboration inquiries
+- Responsive developer profile, skills, featured projects, and contact details
+- Direct links to project demos and social profiles
+- Search-engine description, canonical URL, robots directive, and sitemap reference
+- No build step or runtime dependencies
 
-## Run Locally
+## Repository structure
 
-1. Clone the repository:
+```text
+krish/
+├── index.html                         Portfolio page and embedded styles
+├── dp_enhanced_full-1.jpg.jpeg        Profile image
+├── googlec7987b2f91374587.html        Google site verification
+├── robots.txt                         Crawler rules and sitemap location
+├── sitemap.xml                        GitHub Pages sitemap
+├── LICENSE                            MIT License
+└── README.md                          Project documentation
+```
+
+## Run locally
+
+Clone the repository and serve the static files:
 
 ```bash
 git clone https://github.com/krishkr-ctl/krish.git
-```
-
-2. Navigate to the project folder:
-
-```bash
 cd krish
-```
-
-3. Open `index.html` in your browser.
-
-You can also use a local web server if you want a smoother experience:
-
-```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open http://localhost:8000. You can also open `index.html` directly in a browser.
 
-## Customization
+## Customize
 
-You can easily personalize this portfolio by updating:
-
-- Name and title in `index.html`
-- Profile image asset (`dp_enhanced_full-1.jpg.jpeg`)
-- Skills and project descriptions
-- Social media and contact links
-- Colors and styling in the CSS section
+Update the profile, project details, contact links, and social links in `index.html`. Replace `dp_enhanced_full-1.jpg.jpeg` to use a different profile image. Search-engine settings are in the document `<head>`; crawler rules and the sitemap URL are in `robots.txt`, and the sitemap entries are in `sitemap.xml`.
 
 ## Contact
 
@@ -87,7 +51,7 @@ You can easily personalize this portfolio by updating:
 
 ## License
 
-This project is open for personal use and portfolio customization. If you plan to deploy or reuse it publicly, kindly credit the original author.
+This project is available under the MIT License. See [LICENSE](LICENSE).
 
 ## Author
 
