@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://krishkr-ctl.github.io/krish/sitemap.xml
